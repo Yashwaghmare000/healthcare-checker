@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ HEAD
 # 🏥 Healthcare Checker
 
 A modern web application for symptom analysis and health information with interactive features, sound effects, and dark/light theme support.
