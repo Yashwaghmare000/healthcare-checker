@@ -44,7 +44,7 @@ function SymptomChecker({ patientData, onSubmit }) {
     
     if (validateForm()) {
       const diseases = analyzeSyntoms(selectedSymptoms);
-      onSubmit(selectedSymptoms, diseases);
+      onSubmit(selectedSymptoms, diseases, duration, severity);
     }
   };
 

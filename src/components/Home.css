@@ -37,7 +37,8 @@
 }
 
 .home {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   min-height: calc(100vh - 70px);
 }
 
@@ -48,8 +49,8 @@
   margin-bottom: 60px;
   overflow: hidden;
   border-radius: 15px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+  background: var(--gradient-primary);
+  box-shadow: var(--card-shadow);
 }
 
 .carousel {
@@ -182,7 +183,7 @@
 .features h2 {
   font-size: 40px;
   margin-bottom: 50px;
-  color: #333;
+  color: var(--text-primary);
   font-weight: bold;
 }
 
@@ -194,10 +195,11 @@
 }
 
 .feature-card {
-  background: white;
+  background: var(--bg-secondary);
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
   transition: all 0.3s ease;
   cursor: pointer;
   animation: fadeInUp 0.6s ease-out forwards;
@@ -208,11 +210,13 @@
 .feature-card:nth-child(2) { animation-delay: 0.2s; }
 .feature-card:nth-child(3) { animation-delay: 0.3s; }
 .feature-card:nth-child(4) { animation-delay: 0.4s; }
+.feature-card:nth-child(5) { animation-delay: 0.5s; }
+.feature-card:nth-child(6) { animation-delay: 0.6s; }
 
 .feature-card:hover {
   transform: translateY(-15px) rotateY(5deg);
-  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  box-shadow: var(--card-shadow);
+  background: var(--bg-tertiary);
 }
 
 .feature-icon {
@@ -223,17 +227,17 @@
 .feature-card h3 {
   font-size: 24px;
   margin-bottom: 10px;
-  color: #667eea;
+  color: var(--gradient-primary);
 }
 
 .feature-card p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 16px;
 }
 
 /* CTA Section */
 .cta-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-primary);
   padding: 60px 20px;
   text-align: center;
   color: white;
@@ -273,31 +277,101 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 60px 20px;
-  background: white;
+  background-color: var(--bg-primary);
   text-align: center;
+  color: var(--text-primary);
 }
 
 .info-section h2 {
   font-size: 36px;
   margin-bottom: 30px;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .info-section p {
   font-size: 16px;
   line-height: 1.8;
-  color: #666;
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
 .warning {
   background: #fff3cd;
   padding: 20px;
-  border-left: 4px solid #ffc107;
+  border-left: 4px solid var(--warning);
   text-align: left;
   border-radius: 4px;
   color: #856404;
   margin-top: 30px;
+}
+
+/* AI Features Section */
+.ai-features {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 20px;
+  margin: 40px auto;
+}
+
+.ai-features h2 {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 50px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+}
+
+.ai-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.ai-feature-item {
+  background: var(--bg-secondary);
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.ai-feature-item:nth-child(1) { animation-delay: 0.1s; }
+.ai-feature-item:nth-child(2) { animation-delay: 0.2s; }
+.ai-feature-item:nth-child(3) { animation-delay: 0.3s; }
+
+.ai-feature-item:hover {
+  transform: translateY(-10px);
+  border-color: rgba(102, 126, 234, 0.8);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.ai-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  animation: bounce 2s infinite;
+}
+
+.ai-feature-item h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.ai-feature-item p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {

@@ -1,0 +1,100 @@
+Project: HealthCare Checker
+Path: d:\web devlopment\Reactjs\healthcare-checker
+
+Purpose
+-------
+HealthCare Checker is a lightweight client-side React application that provides an informational symptom assessment. Users enter basic patient information and select symptoms; the app matches symptoms against a built-in disease database and returns likely conditions with match percentages, recommendations, and urgency guidance. The tool is educational and NOT a substitute for professional medical diagnosis.
+
+Quick start
+-----------
+1. Open a PowerShell terminal and change to the project folder:
+   cd 'd:\web devlopment\Reactjs\healthcare-checker'
+
+2. Install dependencies:
+   npm install
+
+3. Start the development server:
+   npm start
+
+4. In your browser, open the provided localhost URL (usually http://localhost:3000).
+
+What the app does (high level)
+------------------------------
+- Collects basic patient info (name, age, gender, optional fields).
+- Lets users select one or more symptoms and specify symptom duration and severity.
+- Matches selected symptoms against a local `diseaseDatabase` and returns possible conditions sorted by match percentage.
+- Displays a concise Conclusion/summary followed by detailed condition cards (description, common symptoms, risk factors, recommendations, and when to seek help).
+- Offers a Print Results button — print styles strip navigation and unrelated UI so only result content prints cleanly.
+
+Key files and components
+------------------------
+- `src/App.js` — Main app state and router-like page switching. Holds current page, patient data, selected symptoms, and results.
+- `src/components/Navbar.js` — Top navigation bar; wired to navigate to `home`, `about`, `contact`, and `disclaimer` pages.
+- `src/components/Home.js` (+ `Home.css`) — Landing page with carousel, features, and CTA to start checkup.
+- `src/components/PatientForm.js` — Collects patient details.
+- `src/components/SymptomChecker.js` — Symptom selection UI, duration/severity inputs, and submit that calls `analyzeSyntoms`.
+- `src/components/Results.js` (+ `Results.css`) — Renders conclusion and detailed results list; includes print button (calls `window.print()`).
+- `src/components/About.js` (+ `About.css`) — About page.
+- `src/components/Contact.js` (+ `Contact.css`) — Contact page.
+- `src/utils/diseaseDatabase.js` — Local data store of diseases and `analyzeSyntoms(selectedSymptoms)` function that computes match percentages and returns matches sorted by matchPercentage.
+- `src/App.css` — Global styles, animations, and print styles. Print CSS hides navigation and action buttons and focuses printable content.
+
+Data model (diseaseDatabase)
+---------------------------
+Each disease entry is an object with fields:
+- `name` (string) — display name
+- `symptoms` (array of strings) — canonical symptom names used to match user selections
+- `description` (string)
+- `riskFactors` (array of strings)
+- `recommendations` (array of strings)
+- `whenToSeekHelp` (string)
+- `urgency` ("mild" | "moderate" | "severe")
+
+Matching algorithm:
+- `analyzeSyntoms(selectedSymptoms)` iterates over disease entries, counts how many disease symptoms match user-selected symptoms, computes `matchPercentage = Math.round((matches / disease.symptoms.length) * 100)`, and returns results sorted by `matchPercentage` descending.
+
+Print behavior
+--------------
+- A `Print Results` button calls `window.print()`.
+- `@media print` rules in `App.css` and `Results.css` make navigation and action buttons hidden and ensure the results container prints with minimal decoration (no shadows, full width).
+
+UI & Styling notes
+------------------
+- The app includes simple animations (fadeIn, slideIn, bounce) implemented in `App.css` to improve the visual feel.
+- About and Contact pages have their own CSS files (`About.css`, `Contact.css`) added to provide card-like layouts and attractive gradients.
+
+Security and privacy
+--------------------
+- All data is client-side only. There is no server or network submission in this repository. Patient data stays in the browser's memory and is not persisted or shared by the app.
+
+Extending the project
+---------------------
+- Improve matching: weight symptoms differently, consider duration/severity weighting, or use a simple Bayesian approach.
+- Persistent storage: save anonymized reports to localStorage or allow export to PDF.
+- Add logging or telemetry carefully if you add a backend — ensure privacy and legal compliance.
+- Add unit tests around `analyzeSyntoms` and component behavior.
+- Implement an 'Export PDF' feature using `html2pdf.js` or `jsPDF` + `html2canvas`.
+- Make symptom labels configurable and internationalizable.
+
+Developer notes
+---------------
+- Follow existing CSS patterns when adding styles (animations and utility classes in `App.css`).
+- Keep UI changes small and iterative to avoid breaking print CSS.
+- When adding new routes or pages, update `Navbar.js` and `App.js` to handle navigation.
+
+Known TODOs
+-----------
+- Finish improving `Home` page visuals and animations (in-progress).
+- Consider a dedicated `PrintableReport` component to control printed content exactly.
+
+Contact & contribution
+----------------------
+- See `src/components/Contact.js` for contact placeholders. Replace with real contact info and/or add a contact form if desired.
+
+If you want, I can:
+- Convert this overview into `README.md` with markdown formatting.
+- Add a `PrintableReport` component and an "Export PDF" button.
+- Finish the `Home` page styling.
+
+File created: PROJECT_OVERVIEW.txt
+*** End of file

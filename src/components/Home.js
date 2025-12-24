@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import './Home.css';
 
 function Home({ onStartCheckup }) {
@@ -8,30 +8,37 @@ function Home({ onStartCheckup }) {
     {
       id: 1,
       title: 'Welcome to HealthCare Checker',
-      description: 'Your personal symptom analysis tool',
+      description: 'Your personal AI-powered symptom analysis tool',
       icon: '🏥',
       color: '#667eea'
     },
     {
       id: 2,
-      title: 'Easy Symptom Check',
-      description: 'Simply enter your symptoms and get instant analysis',
-      icon: '📋',
+      title: 'Advanced AI Analysis',
+      description: 'AI-driven symptom analysis with machine learning',
+      icon: '🤖',
       color: '#764ba2'
     },
     {
       id: 3,
-      title: 'Personalized Results',
-      description: 'Get insights based on your personal health information',
+      title: 'Health Intelligence',
+      description: 'Personalized wellness profiles and health insights',
       icon: '📊',
       color: '#f093fb'
     },
     {
       id: 4,
+      title: 'Drug Interaction Checker',
+      description: 'Safe medication management with AI verification',
+      icon: '💊',
+      color: '#4facfe'
+    },
+    {
+      id: 5,
       title: 'Professional Guidance',
       description: 'Know when to seek professional medical help',
       icon: '👨‍⚕️',
-      color: '#4facfe'
+      color: '#43e97b'
     }
   ];
 
@@ -89,9 +96,14 @@ function Home({ onStartCheckup }) {
         <h2>Why Choose Us?</h2>
         <div className="features-grid">
           <div className="feature-card">
-            <div className="feature-icon">✅</div>
-            <h3>Fast & Accurate</h3>
-            <p>Get instant symptom analysis in seconds</p>
+            <div className="feature-icon">🤖</div>
+            <h3>AI-Powered</h3>
+            <p>Advanced machine learning for accurate symptom analysis</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon">💡</div>
+            <h3>Smart Insights</h3>
+            <p>AI-generated health recommendations</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">🔒</div>
@@ -104,9 +116,36 @@ function Home({ onStartCheckup }) {
             <p>Simple and intuitive user interface</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">💡</div>
-            <h3>Informative</h3>
-            <p>Detailed insights about your symptoms</p>
+            <div className="feature-icon">💊</div>
+            <h3>Drug Checker</h3>
+            <p>AI-powered medication interaction detection</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon">📈</div>
+            <h3>Health Tracking</h3>
+            <p>Monitor your wellness over time</p>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Features Highlight */}
+      <section className="ai-features">
+        <h2>🚀 Cutting-Edge AI Features</h2>
+        <div className="ai-features-grid">
+          <div className="ai-feature-item">
+            <div className="ai-icon">🧠</div>
+            <h3>AI Symptom Analyzer</h3>
+            <p>Intelligent symptom analysis using advanced machine learning models and medical knowledge bases.</p>
+          </div>
+          <div className="ai-feature-item">
+            <div className="ai-icon">📊</div>
+            <h3>Smart Dashboard</h3>
+            <p>Real-time health insights, wellness scoring, and personalized recommendations powered by AI.</p>
+          </div>
+          <div className="ai-feature-item">
+            <div className="ai-icon">💊</div>
+            <h3>Drug Safety</h3>
+            <p>AI-powered drug interaction checker to ensure medication safety and compatibility.</p>
           </div>
         </div>
       </section>

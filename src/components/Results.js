@@ -1,17 +1,41 @@
 import React from 'react';
 import './Results.css';
 
-function Results({ patientData, symptoms, diseases, onNewCheckup }) {
-  const getUrgencyLevel = (severity) => {
+function Results({ patientData, symptoms, diseases, onNewCheckup, duration, severity }) {
+  const getUrgencyLevel = (urgency) => {
     if (severity === 'severe') return 'URGENT';
-    if (severity === 'moderate') return 'MODERATE';
+    if (urgency === 'severe') return 'URGENT';
+    if (urgency === 'moderate') return 'MODERATE';
     return 'MILD';
   };
 
-  const getUrgencyColor = (severity) => {
-    if (severity === 'severe') return '#dc3545';
-    if (severity === 'moderate') return '#ffc107';
+  const getUrgencyColor = (urgency) => {
+    if (urgency === 'severe') return '#dc3545';
+    if (urgency === 'moderate') return '#ffc107';
     return '#28a745';
+  };
+
+  const generateConclusion = () => {
+    if (!diseases || diseases.length === 0) {
+      return {
+        title: 'No clear match',
+        text: `No specific conditions matched the symptoms you reported (${symptoms.join(", ")}). If symptoms persist or worsen, consult a healthcare provider. If you are experiencing severe symptoms (difficulty breathing, chest pain, fainting), seek emergency care immediately.`
+      };
+    }
+
+    const top = diseases[0];
+    const otherCount = diseases.length - 1;
+    let action = 'Monitor symptoms and follow the recommendations below.';
+    if (top.urgency === 'severe' || severity === 'severe') {
+      action = 'This may be serious — seek urgent medical attention or emergency care.';
+    } else if (top.urgency === 'moderate' || severity === 'moderate') {
+      action = 'Consider contacting your healthcare provider for advice or an appointment.';
+    }
+
+    return {
+      title: `Most Likely: ${top.name}`,
+      text: `Based on the symptoms you selected (${symptoms.join(', ')}), the most likely condition is ${top.name} (${top.matchPercentage}% match). ${otherCount > 0 ? `There ${otherCount === 1 ? 'is' : 'are'} ${otherCount} other possible condition${otherCount === 1 ? '' : 's'} listed below.` : ''} ${action}`
+    };
   };
 
   return (
@@ -55,6 +79,19 @@ function Results({ patientData, symptoms, diseases, onNewCheckup }) {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Conclusion/Summary */}
+        <div className="conclusion-card" style={{ marginBottom: 24 }}>
+          {(() => {
+            const c = generateConclusion();
+            return (
+              <div>
+                <h2 style={{ color: '#333' }}>Conclusion</h2>
+                <p style={{ color: '#555', lineHeight: 1.6 }}>{c.text}</p>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Results */}

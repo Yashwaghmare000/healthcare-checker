@@ -1,16 +1,19 @@
 .patient-form-container {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   min-height: calc(100vh - 70px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .form-wrapper {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
   padding: 40px;
   max-width: 700px;
   width: 100%;
@@ -25,9 +28,9 @@
 
 .form-header h1 {
   font-size: 32px;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 10px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -35,7 +38,7 @@
 }
 
 .form-header p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 16px;
   animation: fadeInUp 0.8s ease-out 0.1s backwards;
 }
@@ -65,7 +68,7 @@
 .form-group label {
   font-weight: 600;
   margin-bottom: 8px;
-  color: #333;
+  color: var(--text-primary);
   font-size: 14px;
 }
 
@@ -73,11 +76,19 @@
 .form-group select,
 .form-group textarea {
   padding: 12px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--input-border);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
   transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.6;
 }
 
 .form-group input:focus,
@@ -92,18 +103,18 @@
 .form-group input.error,
 .form-group select.error,
 .form-group textarea.error {
-  border-color: #dc3545;
-  background-color: #fff5f5;
+  border-color: var(--danger);
+  background-color: rgba(244, 67, 54, 0.05);
 }
 
 .form-group input.error:focus,
 .form-group select.error:focus,
 .form-group textarea.error:focus {
-  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
 }
 
 .error-message {
-  color: #dc3545;
+  color: var(--danger);
   font-size: 12px;
   margin-top: 4px;
   animation: slideInLeft 0.3s ease-out;
@@ -124,7 +135,7 @@
 .btn-submit {
   flex: 1;
   padding: 14px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-primary);
   color: white;
   border: none;
   border-radius: 8px;
@@ -148,18 +159,18 @@
   text-align: center;
   margin-top: 30px;
   padding-top: 30px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-color);
 }
 
 .form-footer p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
   margin: 5px 0;
 }
 
 .form-footer p::before {
   content: '✓ ';
-  color: #28a745;
+  color: var(--success);
   font-weight: bold;
 }
 

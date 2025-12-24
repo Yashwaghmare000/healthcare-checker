@@ -1,13 +1,16 @@
 .results-container {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-color: var(--bg-primary);
   min-height: calc(100vh - 70px);
   padding: 40px 20px;
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .results-wrapper {
-  background: white;
+  background: var(--bg-secondary);
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
   padding: 40px;
   max-width: 1000px;
   margin: 0 auto;
@@ -22,9 +25,9 @@
 
 .results-header h1 {
   font-size: 32px;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 10px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -32,7 +35,7 @@
 }
 
 .results-header p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 16px;
   animation: fadeInUp 0.8s ease-out 0.1s backwards;
 }
@@ -42,7 +45,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 15px;
-  background: #f8f9ff;
+  background: var(--bg-tertiary);
   padding: 20px;
   border-radius: 8px;
   margin-bottom: 30px;
@@ -57,7 +60,7 @@
 
 .summary-item .label {
   font-size: 12px;
-  color: #999;
+  color: var(--text-tertiary);
   text-transform: uppercase;
   font-weight: 600;
   margin-bottom: 5px;
@@ -66,7 +69,7 @@
 .summary-item .value {
   font-size: 18px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 /* Symptoms Summary */
@@ -77,7 +80,7 @@
 
 .symptoms-summary h2 {
   font-size: 22px;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 15px;
 }
 
@@ -92,9 +95,10 @@
   align-items: center;
   gap: 10px;
   padding: 10px;
-  background: #f8f9ff;
+  background: var(--bg-tertiary);
   border-radius: 6px;
   border-left: 3px solid #667eea;
+  color: var(--text-primary);
   animation: slideInLeft 0.4s ease-out;
 }
 
@@ -120,7 +124,7 @@
 
 .results-section h2 {
   font-size: 22px;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 20px;
 }
 
@@ -131,17 +135,19 @@
 }
 
 .disease-card {
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   padding: 20px;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
   animation: slideInUp 0.5s ease-out;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
 }
 
 .disease-card:hover {
-  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+  box-shadow: var(--card-shadow);
   border-color: #667eea;
   transform: translateY(-4px);
 }
@@ -157,7 +163,7 @@
 
 .disease-header h3 {
   font-size: 20px;
-  color: #333;
+  color: var(--text-primary);
   margin: 0;
   flex: 1;
 }
@@ -172,14 +178,14 @@
 .match-bar {
   flex: 1;
   height: 8px;
-  background: #e0e0e0;
+  background: var(--bg-secondary);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .match-fill {
   height: 100%;
-  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-primary);
   animation: slideInLeft 0.8s ease-out;
   box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
 }
@@ -213,7 +219,7 @@
 }
 
 .disease-section p {
-  color: #666;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
 }
@@ -221,7 +227,7 @@
 .warning-text {
   background: #fff3cd;
   padding: 12px;
-  border-left: 3px solid #ffc107;
+  border-left: 3px solid var(--warning);
   border-radius: 4px;
   color: #856404;
   font-weight: 500;
@@ -234,7 +240,7 @@
 }
 
 .tag {
-  background: #e7f3ff;
+  background: var(--bg-tertiary);
   color: #004085;
   padding: 6px 12px;
   border-radius: 20px;
@@ -243,9 +249,9 @@
 }
 
 .tag.matched {
-  background: #28a745;
+  background: var(--success);
   color: white;
-  border-color: #28a745;
+  border-color: var(--success);
 }
 
 .risk-list,
@@ -262,7 +268,7 @@
 .recommendations-list li {
   padding-left: 25px;
   position: relative;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -277,7 +283,7 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: #28a745;
+  color: var(--success);
   font-weight: bold;
 }
 
@@ -296,7 +302,7 @@
 /* Disclaimer */
 .disclaimer {
   background: #f8d7da;
-  border-left: 4px solid #dc3545;
+  border-left: 4px solid var(--danger);
   padding: 20px;
   border-radius: 8px;
   margin: 30px 0;
@@ -325,7 +331,7 @@
   padding: 40px;
   background: #fff3cd;
   border-radius: 8px;
-  border-left: 4px solid #ffc107;
+  border-left: 4px solid var(--warning);
 }
 
 .no-results p {

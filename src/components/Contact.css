@@ -1,0 +1,87 @@
+/* Contact page styles */
+.contact-page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: calc(100vh - 80px);
+  padding: 40px 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-card {
+  background: var(--bg-secondary);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  animation: slideInUp 0.6s ease-out;
+}
+
+.contact-card h1 {
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-size: 28px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-card p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.contact-list li {
+  background: var(--bg-tertiary);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.contact-list li:hover {
+  transform: translateX(4px);
+  box-shadow: var(--card-shadow);
+}
+
+.contact-list a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-list a:hover {
+  color: #764ba2;
+}
+
+.contribute-note {
+  margin-top: 18px;
+  color: var(--text-secondary);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-card { padding: 18px; }
+}
