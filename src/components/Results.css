@@ -1,0 +1,428 @@
+.results-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px;
+}
+
+.results-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideInRight 0.6s ease-out;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.results-header h1 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.results-header p {
+  color: #666;
+  font-size: 16px;
+  animation: fadeInUp 0.8s ease-out 0.1s backwards;
+}
+
+/* Patient Summary */
+.patient-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  background: #f8f9ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border-left: 4px solid #667eea;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-item .label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.summary-item .value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Symptoms Summary */
+.symptoms-summary {
+  margin-bottom: 30px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.symptoms-summary h2 {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.symptom-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f8f9ff;
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.symptom-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  animation: bounce 0.6s ease-out;
+}
+
+/* Results Section */
+.results-section {
+  margin-bottom: 30px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.results-section h2 {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.diseases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.disease-card {
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: slideInUp 0.5s ease-out;
+}
+
+.disease-card:hover {
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+  border-color: #667eea;
+  transform: translateY(-4px);
+}
+
+.disease-header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.disease-header h3 {
+  font-size: 20px;
+  color: #333;
+  margin: 0;
+  flex: 1;
+}
+
+.match-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.match-bar {
+  flex: 1;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.match-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  animation: slideInLeft 0.8s ease-out;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+.match-text {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 14px;
+  min-width: 80px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.disease-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.disease-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.disease-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.disease-section p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.warning-text {
+  background: #fff3cd;
+  padding: 12px;
+  border-left: 3px solid #ffc107;
+  border-radius: 4px;
+  color: #856404;
+  font-weight: 500;
+}
+
+.symptom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: #e7f3ff;
+  color: #004085;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid #004085;
+}
+
+.tag.matched {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.risk-list,
+.recommendations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.risk-list li,
+.recommendations-list li {
+  padding-left: 25px;
+  position: relative;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.risk-list li::before {
+  content: '⚠️';
+  position: absolute;
+  left: 0;
+}
+
+.recommendations-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #28a745;
+  font-weight: bold;
+}
+
+.urgency-indicator {
+  border-left: 4px solid;
+  padding-left: 15px;
+  margin-top: 15px;
+  padding-top: 15px;
+}
+
+.urgency-label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: #f8d7da;
+  border-left: 4px solid #dc3545;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 30px 0;
+}
+
+.disclaimer h3 {
+  color: #721c24;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.disclaimer p {
+  color: #721c24;
+  margin: 10px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.disclaimer p:last-child {
+  margin-bottom: 0;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  background: #fff3cd;
+  border-radius: 8px;
+  border-left: 4px solid #ffc107;
+}
+
+.no-results p {
+  color: #856404;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+/* Actions */
+.results-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.btn-new-checkup,
+.btn-print {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-new-checkup {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-new-checkup:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.btn-new-checkup:active {
+  transform: translateY(-1px);
+}
+
+.btn-print {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.btn-print:hover {
+  background: #f8f9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.btn-print:active {
+  transform: translateY(0);
+}
+
+@media print {
+  .results-container {
+    background: white;
+    padding: 0;
+  }
+
+  .results-actions,
+  .disclaimer {
+    display: none;
+  }
+
+  .results-wrapper {
+    box-shadow: none;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .results-wrapper {
+    padding: 20px;
+  }
+
+  .results-header h1 {
+    font-size: 24px;
+  }
+
+  .disease-header {
+    flex-direction: column;
+  }
+
+  .match-rate {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .patient-summary {
+    grid-template-columns: 1fr;
+  }
+}
