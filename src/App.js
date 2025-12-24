@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 import About from './components/About';
-import AIDashboard from './components/AIDashboard';
-import AISymptomChecker from './components/AISymptomChecker';
 import Login from './components/Auth/Login';
 import Signup from './components/Auth/Signup';
 import VerifyPhone from './components/Auth/VerifyPhone';
@@ -116,9 +114,6 @@ function App() {
             onNewCheckup={handleNewCheckup}
           />
         )}
-
-        {currentPage === 'ai-symptom-checker' && <AISymptomChecker />}
-        {currentPage === 'ai-dashboard' && <AIDashboard user={currentUser} />}
 
         {currentPage === 'about' && <About />}
         {currentPage === 'contact' && <Contact />}

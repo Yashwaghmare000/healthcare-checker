@@ -17,13 +17,6 @@ function Navbar({ onHome, onNavigate, user, onLogout }) {
             <li className="nav-item">
               <button className="nav-link" onClick={onHome}>Home</button>
             </li>
-            <li className="nav-item dropdown">
-              <button className="nav-link">🤖 AI Tools</button>
-              <ul className="dropdown-menu">
-                <li><button className="dropdown-item" onClick={() => onNavigate && onNavigate('ai-symptom-checker')}>AI Symptom Checker</button></li>
-                <li><button className="dropdown-item" onClick={() => onNavigate && onNavigate('ai-dashboard')}>Health Dashboard</button></li>
-              </ul>
-            </li>
             <li className="nav-item">
               <button className="nav-link" onClick={() => onNavigate && onNavigate('about')}>About</button>
             </li>
