@@ -1,6 +1,10 @@
 MIT License
 
+<<<<<<< HEAD
 Copyright (c) 2025 Yashwaghmare000
+=======
+Copyright (c) 2024 Healthcare Checker Contributors
+>>>>>>> 309550f (Docs: Add MIT License and GitHub setup instructions for public distribution)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +23,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<<<<<<< HEAD
+=======
+
+---
+
+## Additional Disclaimer
+
+This software is for EDUCATIONAL AND INFORMATIONAL PURPOSES ONLY. It is not a
+substitute for professional medical advice, diagnosis, or treatment.
+
+Users of this software acknowledge and agree that:
+
+1. The developers and contributors are not medical professionals and provide no
+   medical advice.
+
+2. Results should never replace consultation with qualified healthcare providers.
+
+3. For any medical concerns, always consult with a licensed physician or
+   qualified healthcare professional.
+
+4. In case of medical emergencies, call emergency services immediately
+   (911 in the United States).
+
+By using this software, you accept full responsibility for any decisions made
+based on its analysis. The developers and contributors assume no liability for
+any consequences resulting from use of this software.
+>>>>>>> 309550f (Docs: Add MIT License and GitHub setup instructions for public distribution)
