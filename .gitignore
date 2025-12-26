@@ -11,3 +11,6 @@ build/
 dist/
 .cache/
 .vscode/settings.json
+
+server/.env
+*.env
